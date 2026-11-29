@@ -38,7 +38,7 @@ models:
     num_layers: 1
     hidden_size: 32
     dropout: 0.0
-    learning_rate: 1.0e-3       # placeholder until notebook 05 tunes the students
+    learning_rate: learning_rate: 3.0e-5       # notebook 05 lr grid winner (student_lr_grid.csv)
     weight_decay: 1.0e-4
   output_transform: softplus    # identical nonnegative head for all models
 
@@ -64,6 +64,7 @@ tuning:
 distillation:
   alpha_grid: [0.25, 0.50, 0.75] # alpha = 0 is the direct-student control
   teacher_cache_split: train     # never cache teacher outputs on validation or test for training
+  best_alpha: 0.75              # notebook 05 alpha grid winner (student_alpha_grid.csv)
 
 evaluation:
   high_vol_quantile: 0.90       # cutoff fixed from training targets
