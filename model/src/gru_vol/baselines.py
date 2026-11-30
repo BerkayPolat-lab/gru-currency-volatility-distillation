@@ -69,11 +69,15 @@ def fit_har(r: np.ndarray, train_origins: np.ndarray, h: int = 5,
     """OLS on train origins only. log=True fits log v on log RV (log-HAR)."""
     X = har_features(r, train_origins)
     y = variance_target(r, train_origins, h)
+    params = {"log": log, "h": h}
     if log:
-        X = np.column_stack([X[:, 0], np.log(X[:, 1:])])
+        # 56 days have an unchanged rate, so RV_1 = 0 and log(0) breaks OLS.
+        # Floor at the smallest nonzero training value, fixed from train only.
+        params["rv_floor"] = float(X[:, 1:][X[:, 1:] > 0].min())
+        X = np.column_stack([X[:, 0], np.log(np.maximum(X[:, 1:], params["rv_floor"]))])
         y = np.log(y)
     coef, *_ = np.linalg.lstsq(X, y, rcond=None)
-    params = {"coef": coef, "log": log, "h": h}
+    params["coef"] = coef
     if log:
         # Lognormal bias correction: E[v] = exp(mu + s^2 / 2)
         resid = y - X @ coef
@@ -85,7 +89,7 @@ def predict_har(params: dict, r: np.ndarray, origins: np.ndarray,
                 floor: float = 1e-12) -> np.ndarray:
     X = har_features(r, origins)
     if params["log"]:
-        X = np.column_stack([X[:, 0], np.log(X[:, 1:])])
+        X = np.column_stack([X[:, 0], np.log(np.maximum(X[:, 1:], params["rv_floor"]))])
         return np.exp(X @ params["coef"] + 0.5 * params["resid_var"])
     # Linear HAR can (rarely) go negative; floor it so it stays a variance.
     return np.maximum(X @ params["coef"], floor)
