@@ -33,7 +33,7 @@ Phases 3 and 4 begin only after phase 1 is complete.
 ├── docs/                          Project proposal (source of truth) and its build script
 ├── model/
 │   ├── configs/base.yaml          Frozen experiment settings
-│   ├── notebooks/                 Colab notebooks, run in order 01 to 08
+│   ├── notebooks/                 Colab notebooks, run in order 01 to 07
 │   ├── src/gru_vol/               Shared code imported by every notebook
 │   ├── data/raw/                  Frozen DEXUSEU snapshot
 │   ├── data/processed/            Model-ready arrays (splits.npz) and the example table (examples.csv)
@@ -129,15 +129,13 @@ This is a research target, not an expected result.
 | `05_student_training` | Alpha search, direct and distilled students |
 | `06_evaluation` | MSE tables, gain over the control, high-volatility analysis, figures |
 | `07_benchmark` | Single source for params, deployment size, and CPU and GPU latency, shown next to validation accuracy |
-| `08_export_to_huggingface` | Push deployment checkpoints to the Hub |
 
 ### Running in Colab
 
-1. Add a Colab Secret named `HF_TOKEN` with write access, needed for notebook 08.
-   The repository is public, so cloning needs no token.
-2. Open a notebook from GitHub in Colab and run the setup cell.
-   It clones or pulls the repo, installs `model/requirements.txt`, and mounts Google Drive.
-3. Outputs are written to the repo folder and committed so the team shares them, and copies go to `MyDrive/gru_vol_artifacts`.
+1. Open a notebook from GitHub in Colab and run the setup cell.
+   The repository is public, so cloning needs no token or Colab Secret.
+   The setup cell clones or pulls the repo, installs `model/requirements.txt`, and mounts Google Drive.
+2. Outputs are written to the repo folder and committed so the team shares them, and copies go to `MyDrive/gru_vol_artifacts`.
 
 ## Phase 2: Hugging Face model repo
 

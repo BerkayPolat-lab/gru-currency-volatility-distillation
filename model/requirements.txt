@@ -5,6 +5,4 @@ pyyaml
 scikit-learn
 matplotlib
 tqdm
-huggingface_hub
-safetensors
 arch
