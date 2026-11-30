@@ -52,3 +52,41 @@ def cpu_latency_ms(forecast, x, cfg):
     finally:
         torch.set_num_threads(previous_threads)  # leave later training cells at full speed
     return float(np.percentile(times, 50)), float(np.percentile(times, 95))
+
+
+def gpu_name():
+    """GPU model for the latency caption, e.g. 'Tesla T4' on Colab, or None without CUDA."""
+    return torch.cuda.get_device_name(0) if torch.cuda.is_available() else None
+
+
+def gpu_latency_ms(forecast, x, cfg):
+    """Median and p95 latency of forecast(x) in ms on the GPU, using the benchmark settings in the config.
+
+    x must already be on the GPU, so the host-to-device copy is excluded (as file I/O is on the CPU).
+    CUDA kernels run asynchronously, so the device is synchronized before and after every timed call.
+    Wrap model calls in torch.no_grad() and pass a model in eval mode.
+    """
+    if not torch.cuda.is_available():
+        return float("nan"), float("nan")
+    b = cfg["benchmark"]
+    for _ in range(b["warmup_runs"]):  # also triggers cuDNN setup, which must not be timed
+        forecast(x)
+    torch.cuda.synchronize()
+    times = []
+    for _ in range(b["timed_runs"]):
+        torch.cuda.synchronize()
+        start = time.perf_counter()
+        forecast(x)
+        torch.cuda.synchronize()
+        times.append((time.perf_counter() - start) * 1e3)
+    return float(np.percentile(times, 50)), float(np.percentile(times, 95))
+
+
+def deployment_size_kb(model, meta):
+    """Size in KB of what gets deployed: the state dict plus the scaling metadata, no optimizer state.
+
+    Trailing scaling needs no fitted constants, so meta only records the window, horizon and transforms.
+    """
+    buffer = io.BytesIO()
+    torch.save({"state_dict": model.state_dict(), "meta": meta}, buffer)
+    return len(buffer.getvalue()) / 1024
