@@ -36,3 +36,10 @@ def build_model(cfg, kind):
     model = GRUForecaster(len(cfg["features"]["inputs"]), m["hidden_size"], m["num_layers"], m["dropout"])
     model.kind = kind
     return model
+
+
+def load_checkpoint(cfg, kind, path, device="cpu"):
+    """build_model + load a committed state dict, on device, in eval mode"""
+    model = build_model(cfg, kind)
+    model.load_state_dict(torch.load(path, map_location=device))
+    return model.to(device).eval()

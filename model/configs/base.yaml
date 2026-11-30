@@ -70,6 +70,10 @@ evaluation:
   high_vol_quantile: 0.90       # cutoff fixed from training targets
   error_metric: mse             # MSE in original variance-proxy units (Patton 2011), never MAE
   min_improvement_retained: 0.90 # research target: student keeps >= 90% of the teacher's MSE gain over the historical control
+  bootstrap:                    # paired tests on test-period loss differentials (notebook 06)
+    block: 10                   # trading days per block, covers the 5-day target overlap plus volatility clustering
+    n_boot: 10000
+    seed: 0                     # resampling RNG only, unrelated to model seeds
 
 benchmark:
   batch_size: 1
