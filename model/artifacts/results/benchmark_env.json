@@ -1,0 +1,24 @@
+{
+  "env": {
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "cpu_count": 2,
+    "gpu": "Tesla T4",
+    "cpu_threads": 1,
+    "dtype": "float32",
+    "batch_size": 1,
+    "warmup_runs": 50,
+    "timed_runs": 1000,
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "cudnn": 92800,
+    "python": "3.13.16",
+    "numpy": "2.4.6"
+  },
+  "seed": 0,
+  "speedup_p50": {
+    "cpu": 6.964108536606431,
+    "gpu": 1.6232475747907147
+  },
+  "size_ratio": 56.55355231280635,
+  "latency_ok": true
+}
