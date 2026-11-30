@@ -127,7 +127,7 @@ This is a research target, not an expected result.
 | `03_teacher_training` | Teacher pilot, hyperparameter grid, three-seed training |
 | `04_teacher_cache` | Frozen teacher predictions on training inputs |
 | `05_student_training` | Alpha search, direct and distilled students |
-| `06_evaluation` | MSE tables, gain over the control, high-volatility analysis, figures |
+| `06_evaluation` | Test MSE, gain over the control, retained gain, high-volatility analysis, paired tests, train/validation/test MSE table, report figures, missing-fields list |
 | `07_benchmark` | Single source for params, deployment size, and CPU and GPU latency, shown next to validation accuracy |
 
 ### Running in Colab
